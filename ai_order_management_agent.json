@@ -8,8 +8,8 @@
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.5,
       "position": [
-        -608,
-        -352
+        -592,
+        -528
       ],
       "id": "14d596c4-48f1-4f8b-a3a3-9b72e4f07fc9",
       "name": "When chat message received",
@@ -24,8 +24,8 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -432,
-        -352
+        -352,
+        -528
       ],
       "id": "63be0bc6-8bbc-4ddc-94a0-052b26a31ff2",
       "name": "AI Agent"
@@ -38,8 +38,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        -528,
-        -144
+        -496,
+        -304
       ],
       "id": "7857ef75-4b3b-42ee-814a-53325f10a851",
       "name": "Google Gemini Chat Model",
@@ -55,8 +55,8 @@
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.4,
       "position": [
-        -352,
-        -128
+        -336,
+        -304
       ],
       "id": "43ab4c1a-2112-454d-b53d-ca17671d1a7f",
       "name": "Simple Memory"
@@ -75,8 +75,8 @@
       "type": "n8n-nodes-base.dataTableTool",
       "typeVersion": 1.1,
       "position": [
-        -176,
-        -128
+        -16,
+        -320
       ],
       "id": "8d068c72-c193-4a68-8ebe-f10dcdde001c",
       "name": "GetOrders"
@@ -94,20 +94,20 @@
         "filters": {
           "conditions": [
             {
-              "keyName": "orderStatus",
-              "keyValue": "={{ $fromAI('order_status', 'The order status to search for, such as booked or processing', 'string') }}"
+              "keyName": "=orderStatus",
+              "keyValue": "={{ $fromAI('order_status', 'Return exactly booked or processing in lowercase, without any additional words or spaces.', 'string').trim().toLowerCase() }}"
             }
           ]
         },
         "returnAll": true
       },
-      "type": "n8n-nodes-base.dataTable",
+      "type": "n8n-nodes-base.dataTableTool",
       "typeVersion": 1.1,
       "position": [
-        -96,
-        -352
+        -128,
+        -304
       ],
-      "id": "00628f37-e32e-4551-bcfe-bcd9b10380c2",
+      "id": "102ca276-f75c-4d81-ab82-64944b2b8ce4",
       "name": "SearchOrders"
     }
   ],
@@ -159,10 +159,15 @@
     },
     "AI Agent": {
       "main": [
+        []
+      ]
+    },
+    "SearchOrders": {
+      "ai_tool": [
         [
           {
-            "node": "SearchOrders",
-            "type": "main",
+            "node": "AI Agent",
+            "type": "ai_tool",
             "index": 0
           }
         ]
@@ -174,7 +179,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "81d1df2d-df4e-43ae-b358-77159558c380",
+  "versionId": "2c35b6d6-6c06-4466-a8a2-3c46e2b4f017",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "60162cf29935908624f79cf52a39e9b29353cf0b493676665fdbac6069c28887"
