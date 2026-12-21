@@ -117,6 +117,7 @@ The agent successfully retrieves and filters orders through natural language que
 - Booked orders: 16
 
 ![Agent Demo](demo.png)
+## Author
 
 
 Mayar Bani Yaseen
