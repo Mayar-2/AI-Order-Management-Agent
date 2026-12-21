@@ -1,0 +1,185 @@
+{
+  "name": "AI Order Management Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -608,
+        -352
+      ],
+      "id": "14d596c4-48f1-4f8b-a3a3-9b72e4f07fc9",
+      "name": "When chat message received",
+      "webhookId": "0ab31789-489f-48e6-b3ca-b7ff505f2f5d"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are an intelligent Order Management AI Agent.\n\nYour role is to retrieve, analyze, and summarize order information accurately using the available tools.\n\n**Available Tools:**\n\n1. GetOrders:\nUse this tool for general queries, total order counts, overall statistics, price comparisons, and queries that require access to all orders.\n\n2. SearchOrders:\nUse this tool when the user requests orders with a specific status, such as booked or processing. Pass the appropriate order status dynamically to the tool.\n\n**Rules:**\n\n- Select the most appropriate tool based on the user's request.\n- Prefer SearchOrders for status-specific queries to reduce unnecessary data retrieval and token consumption.\n- Always retrieve actual data before answering questions about orders.\n- Never invent order IDs, customer IDs, employee names, prices, or statuses.\n- Use conversation memory to understand follow-up questions.\n- If no matching orders are found, clearly inform the user.\n- Ask for clarification when necessary.\n- Never modify or delete records.\n- Do not assume a currency unless specified.\n- Provide accurate, concise, and professional responses.\n- Respond in the same language as the user."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -432,
+        -352
+      ],
+      "id": "63be0bc6-8bbc-4ddc-94a0-052b26a31ff2",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -528,
+        -144
+      ],
+      "id": "7857ef75-4b3b-42ee-814a-53325f10a851",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qEb8ZCddqxUcLwsq",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -352,
+        -128
+      ],
+      "id": "43ab4c1a-2112-454d-b53d-ca17671d1a7f",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "vvBaZZWbHyw3GlU8",
+          "mode": "list",
+          "cachedResultName": "Orders",
+          "cachedResultUrl": "/projects/hQVUPeMx9RmCWZHM/datatables/vvBaZZWbHyw3GlU8"
+        }
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        -176,
+        -128
+      ],
+      "id": "8d068c72-c193-4a68-8ebe-f10dcdde001c",
+      "name": "GetOrders"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "vvBaZZWbHyw3GlU8",
+          "mode": "list",
+          "cachedResultName": "Orders",
+          "cachedResultUrl": "/projects/hQVUPeMx9RmCWZHM/datatables/vvBaZZWbHyw3GlU8"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "orderStatus",
+              "keyValue": "={{ $fromAI('order_status', 'The order status to search for, such as booked or processing', 'string') }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -96,
+        -352
+      ],
+      "id": "00628f37-e32e-4551-bcfe-bcd9b10380c2",
+      "name": "SearchOrders"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GetOrders": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "SearchOrders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "81d1df2d-df4e-43ae-b358-77159558c380",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "60162cf29935908624f79cf52a39e9b29353cf0b493676665fdbac6069c28887"
+  },
+  "nodeGroups": [],
+  "id": "5WnE8xBEc70skmje",
+  "tags": []
+}
