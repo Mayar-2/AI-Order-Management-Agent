@@ -102,6 +102,22 @@ The agent uses read-only data retrieval tools. API credentials must be configure
 - Integration with external databases and APIs
 
 ## Author
+## Workflow Architecture
+
+The AI agent integrates Google Gemini, conversational memory, and dynamic tool calling to retrieve and filter structured order data.
+
+![Workflow Architecture](architecture.png)
+
+## Live Demonstration
+
+The agent successfully retrieves and filters orders through natural language queries.
+
+- Total orders: 30
+- Processing orders: 14
+- Booked orders: 16
+
+![Agent Demo](demo.png)
+
 
 Mayar Bani Yaseen
 
